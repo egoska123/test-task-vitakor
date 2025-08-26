@@ -1,0 +1,282 @@
+.facultyChart {
+  background: var(--color-bg-elevated);
+  padding: var(--spacing-6);
+  border-radius: var(--radius-2xl);
+  border: 1px solid var(--color-border-primary);
+  box-shadow: var(--color-shadow-lg);
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  backdrop-filter: blur(20px);
+  transition: all var(--transition-normal);
+  width: 100%;
+}
+
+.chartHeader {
+  margin-bottom: var(--spacing-6);
+  text-align: center;
+  position: relative;
+}
+
+.chartHeader::after {
+  content: '';
+  position: absolute;
+  bottom: calc(-1 * var(--spacing-3));
+  left: 50%;
+  transform: translateX(-50%);
+  width: 80px;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--color-accent-primary), transparent);
+  border-radius: var(--radius-full);
+}
+
+.chartTitle {
+  font-family: var(--font-family-display);
+  font-size: var(--font-size-2xl);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-text-primary);
+  margin-bottom: var(--spacing-2);
+  letter-spacing: -0.025em;
+}
+
+.chartSubtitle {
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-normal);
+  line-height: var(--line-height-relaxed);
+}
+
+.chartWrapper {
+  flex-grow: 1;
+  margin-bottom: var(--spacing-6);
+  height: 400px;
+  position: relative;
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: var(--radius-xl);
+  padding: var(--spacing-4);
+  border: 1px solid var(--color-border-secondary);
+}
+
+.bar {
+  transition: all var(--transition-normal);
+  border-radius: var(--radius-md);
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.3));
+}
+
+/* Убираем hover эффект */
+/* .bar:hover {
+  opacity: 0.9;
+  transform: translateY(-2px);
+  filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.4));
+} */
+
+.barLabel {
+  font-family: var(--font-family-primary);
+  font-weight: var(--font-weight-medium);
+  font-size: var(--font-size-sm);
+  fill: var(--color-text-primary);
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+.tooltip {
+  background: var(--color-bg-overlay);
+  border: 1px solid var(--color-accent-primary);
+  border-radius: var(--radius-xl);
+  padding: var(--spacing-4);
+  box-shadow: var(--color-shadow-xl);
+  backdrop-filter: blur(20px);
+}
+
+.tooltipHeader {
+  color: var(--color-accent-primary);
+  font-weight: var(--font-weight-semibold);
+  font-size: var(--font-size-base);
+  margin-bottom: var(--spacing-2);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.tooltipContent {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-3);
+}
+
+.tooltipValue {
+  color: var(--color-text-primary);
+  font-weight: var(--font-weight-bold);
+  font-size: var(--font-size-lg);
+}
+
+.tooltipPercentage {
+  color: var(--color-accent-success);
+  font-weight: var(--font-weight-semibold);
+  font-size: var(--font-size-sm);
+  padding: var(--spacing-1) var(--spacing-2);
+  background: rgba(16, 185, 129, 0.1);
+  border-radius: var(--radius-md);
+  border: 1px solid rgba(16, 185, 129, 0.3);
+}
+
+.legend {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: var(--spacing-3);
+  margin-top: var(--spacing-6);
+  padding-top: var(--spacing-6);
+  border-top: 1px solid var(--color-border-primary);
+}
+
+.legendItem {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-3);
+  padding: var(--spacing-3);
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: var(--radius-xl);
+  border: 1px solid var(--color-border-secondary);
+  transition: all var(--transition-normal);
+}
+
+.legendItem:hover {
+  background: rgba(59, 130, 246, 0.1);
+  border-color: var(--color-accent-primary);
+  transform: translateX(4px);
+}
+
+.legendColor {
+  width: 14px;
+  height: 14px;
+  border-radius: var(--radius-sm);
+  flex-shrink: 0;
+  border: 1px solid var(--color-border-primary);
+}
+
+.legendLabel {
+  color: var(--color-text-primary);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+  flex: 1;
+}
+
+.legendValue {
+  color: var(--color-accent-primary);
+  font-size: var(--font-size-base);
+  font-weight: var(--font-weight-bold);
+}
+
+.legendPercentage {
+  color: var(--color-accent-success);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-semibold);
+  margin-left: var(--spacing-2);
+  padding: var(--spacing-1) var(--spacing-2);
+  background: rgba(16, 185, 129, 0.1);
+  border-radius: var(--radius-md);
+  border: 1px solid rgba(16, 185, 129, 0.2);
+}
+
+.statsGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: var(--spacing-4);
+  margin-top: var(--spacing-6);
+  padding-top: var(--spacing-6);
+  border-top: 1px solid var(--color-border-primary);
+}
+
+.statCard {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--color-border-secondary);
+  border-radius: var(--radius-xl);
+  padding: var(--spacing-4);
+  text-align: center;
+  transition: all var(--transition-normal);
+}
+
+.statCard:hover {
+  background: rgba(59, 130, 246, 0.05);
+  border-color: var(--color-accent-primary);
+  transform: translateY(-2px);
+}
+
+.statLabel {
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-medium);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: var(--spacing-2);
+}
+
+.statNumber {
+  color: var(--color-accent-primary);
+  font-size: var(--font-size-xl);
+  font-weight: var(--font-weight-bold);
+  margin-bottom: var(--spacing-1);
+}
+
+.statChange {
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-semibold);
+}
+
+.statChange.positive {
+  color: var(--color-accent-success);
+}
+
+.statChange.negative {
+  color: var(--color-accent-error);
+}
+
+/* Адаптивность */
+@media (max-width: 1024px) {
+  .legend {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  
+  .statsGrid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  .facultyChart {
+    padding: var(--spacing-4);
+  }
+  
+  .chartWrapper {
+    height: 300px;
+  }
+  
+  .legend {
+    grid-template-columns: 1fr;
+  }
+  
+  .statsGrid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 480px) {
+  .facultyChart {
+    padding: var(--spacing-3);
+  }
+  
+  .chartTitle {
+    font-size: var(--font-size-lg);
+  }
+  
+  .chartWrapper {
+    height: 250px;
+  }
+  
+  .statsGrid {
+    grid-template-columns: 1fr;
+    gap: var(--spacing-3);
+  }
+  
+  .legendItem {
+    padding: var(--spacing-2);
+  }
+}

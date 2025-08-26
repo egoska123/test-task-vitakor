@@ -1,0 +1,256 @@
+.dateFilter {
+  background: var(--color-bg-elevated);
+  padding: var(--spacing-6);
+  border-radius: var(--radius-2xl);
+  border: 1px solid var(--color-border-primary);
+  box-shadow: var(--color-shadow-lg);
+  backdrop-filter: blur(20px);
+  transition: all var(--transition-normal);
+  width: 100%;
+}
+
+.filterForm {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-6);
+}
+
+.dateInputs {
+  display: flex;
+  gap: var(--spacing-6);
+  justify-content: center;
+  align-items: center;
+}
+
+.buttonGroup {
+  display: flex;
+  gap: var(--spacing-4);
+  justify-content: center;
+  align-items: center;
+}
+
+.dateFilter:hover {
+  box-shadow: var(--color-shadow-xl);
+  transform: translateY(-2px);
+}
+
+
+
+
+
+.label {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-3);
+  align-items: center;
+  padding: var(--spacing-2);
+  border-radius: var(--radius-lg);
+}
+
+
+
+.labelText {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-secondary);
+  font-weight: var(--font-weight-medium);
+  margin-bottom: var(--spacing-2);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  text-align: center;
+  opacity: 0.8;
+}
+
+.dateInput {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--color-border-secondary);
+  border-radius: var(--radius-xl);
+  padding: var(--spacing-3) var(--spacing-4);
+  color: var(--color-text-primary);
+  font-family: var(--font-family-primary);
+  font-size: var(--font-size-base);
+  font-weight: var(--font-weight-normal);
+  position: relative;
+  min-width: 140px;
+  backdrop-filter: blur(20px);
+  text-align: center;
+  letter-spacing: 0.5px;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-3);
+}
+
+.dateInput:hover {
+  border-color: var(--color-accent-primary);
+  background: rgba(59, 130, 246, 0.05);
+}
+
+.dateText {
+  flex: 1;
+  text-align: center;
+  margin-right: var(--spacing-2);
+}
+
+.calendarIcon {
+  color: var(--color-text-secondary);
+  opacity: 0.7;
+  transition: all var(--transition-fast);
+  flex-shrink: 0;
+}
+
+.dateInput:hover .calendarIcon {
+  opacity: 1;
+  color: var(--color-accent-primary);
+  transform: scale(1.1);
+}
+
+
+
+
+
+
+
+.filterButton {
+  background: linear-gradient(135deg, var(--color-accent-primary), var(--color-accent-secondary));
+  color: white;
+  border: none;
+  padding: var(--spacing-3) var(--spacing-6);
+  border-radius: var(--radius-xl);
+  font-family: var(--font-family-primary);
+  font-weight: var(--font-weight-semibold);
+  font-size: var(--font-size-sm);
+  cursor: pointer;
+  transition: all var(--transition-normal);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  box-shadow: var(--color-shadow-md);
+  position: relative;
+  overflow: hidden;
+  min-width: 160px;
+  text-align: center;
+}
+
+.filterButton::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+  transition: left 0.5s;
+}
+
+.filterButton:hover::before {
+  left: 100%;
+}
+
+.filterButton:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: var(--color-shadow-lg);
+  background: linear-gradient(135deg, var(--color-accent-secondary), var(--color-accent-primary));
+  color: white;
+}
+
+.filterButton:active {
+  transform: translateY(0);
+}
+
+.filterButton:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+.resetButton {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--color-border-secondary);
+  color: var(--color-text-secondary);
+  padding: var(--spacing-3) var(--spacing-6);
+  border-radius: var(--radius-xl);
+  font-family: var(--font-family-primary);
+  font-weight: var(--font-weight-medium);
+  font-size: var(--font-size-sm);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  min-width: 120px;
+  position: relative;
+  overflow: hidden;
+  backdrop-filter: blur(20px);
+  text-align: center;
+}
+
+.resetButton::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(59, 130, 246, 0.1), transparent);
+  transition: left 0.3s;
+}
+
+.resetButton:hover::before {
+  left: 100%;
+}
+
+.resetButton:hover:not(:disabled) {
+  background: rgba(59, 130, 246, 0.1);
+  color: var(--color-accent-primary);
+  border-color: var(--color-accent-primary);
+  transform: translateY(-1px);
+}
+
+.resetButton:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+
+
+/* Адаптивность */
+@media (max-width: 768px) {
+  .dateFilter {
+    padding: var(--spacing-4);
+  }
+  
+  .dateInputs {
+    flex-direction: column;
+    gap: var(--spacing-4);
+  }
+  
+  .buttonGroup {
+    flex-direction: column;
+    gap: var(--spacing-3);
+    align-items: center;
+  }
+  
+  .filterButton,
+  .resetButton {
+    width: 100%;
+    max-width: 200px;
+    padding: var(--spacing-3) var(--spacing-4);
+  }
+}
+
+@media (max-width: 480px) {
+  .dateFilter {
+    padding: var(--spacing-3);
+  }
+  
+  .dateInput {
+    padding: var(--spacing-2) var(--spacing-3);
+    font-size: var(--font-size-sm);
+    min-width: 120px;
+  }
+  
+  .filterButton,
+  .resetButton {
+    max-width: 100%;
+    min-width: 120px;
+  }
+}

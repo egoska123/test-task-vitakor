@@ -1,0 +1,67 @@
+.tooltip {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--color-border-secondary);
+  border-radius: var(--radius-xl);
+  padding: var(--spacing-4);
+  box-shadow: var(--color-shadow-lg);
+  backdrop-filter: blur(20px);
+  min-width: 220px;
+}
+
+.tooltipHeader {
+  color: var(--color-text-primary);
+  font-weight: var(--font-weight-semibold);
+  font-size: var(--font-size-base);
+  margin-bottom: var(--spacing-2);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  border-bottom: 1px solid var(--color-border-secondary);
+  padding-bottom: var(--spacing-2);
+}
+
+.tooltipContent {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.tooltipRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 5px 0;
+}
+
+.tooltipLabel {
+  color: var(--text-secondary);
+  font-size: 0.95rem;
+  font-weight: 400;
+}
+
+.tooltipValue {
+  color: var(--color-text-primary);
+  font-weight: var(--font-weight-bold);
+  font-size: var(--font-size-lg);
+}
+
+.tooltipPercentage {
+  color: var(--success);
+  font-weight: 600;
+  font-size: 0.9rem;
+  padding: 4px 10px;
+  background: rgba(0, 200, 83, 0.15);
+  border-radius: 6px;
+  border: 1px solid rgba(0, 200, 83, 0.3);
+  margin-left: 10px;
+  box-shadow: 0 0 8px rgba(0, 200, 83, 0.2);
+}
+
+.tooltipFooter {
+  margin-top: 15px;
+  padding-top: 15px;
+  border-top: 1px solid rgba(255, 215, 0, 0.1);
+  color: var(--text-secondary);
+  font-size: 0.85rem;
+  font-style: italic;
+  opacity: 0.7;
+}

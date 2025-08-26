@@ -1,0 +1,361 @@
+.calendarOverlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.5);
+  backdrop-filter: blur(10px);
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding-top: 2vh;
+  z-index: 99999;
+}
+
+.calendar {
+  background: var(--color-bg-elevated);
+  border: 1px solid var(--color-border-primary);
+  border-radius: var(--radius-2xl);
+  box-shadow: var(--color-shadow-xl);
+  backdrop-filter: blur(20px);
+  padding: var(--spacing-6);
+  min-width: 320px;
+  max-width: 400px;
+  animation: calendarSlideIn 0.3s ease-out;
+  position: relative;
+  z-index: 100000;
+}
+
+@keyframes calendarSlideIn {
+  from {
+    opacity: 0;
+    transform: translateY(-20px) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.calendarHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: var(--spacing-4);
+  padding-bottom: var(--spacing-3);
+  border-bottom: 1px solid var(--color-border-secondary);
+}
+
+.monthYearContainer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--spacing-1);
+  flex: 1;
+}
+
+.monthButton,
+.yearButton {
+  background: transparent;
+  border: 1px solid transparent;
+  color: var(--color-text-primary);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  padding: var(--spacing-2) var(--spacing-3);
+  border-radius: var(--radius-md);
+  font-weight: var(--font-weight-medium);
+  position: relative;
+}
+
+.monthButton {
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-semibold);
+}
+
+.yearButton {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-secondary);
+}
+
+.monthButton:hover,
+.yearButton:hover {
+  background: rgba(59, 130, 246, 0.15);
+  color: var(--color-accent-primary);
+  border-color: var(--color-accent-primary);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(59, 130, 246, 0.2);
+}
+
+.monthButton.active,
+.yearButton.active {
+  background: var(--color-accent-primary);
+  color: white;
+  border: 1px solid var(--color-accent-primary);
+  box-shadow: 0 0 10px rgba(59, 130, 246, 0.3);
+}
+
+.navButton {
+  background: transparent;
+  border: 1px solid var(--color-border-secondary);
+  color: var(--color-accent-primary);
+  width: 32px;
+  height: 32px;
+  border-radius: var(--radius-md);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-bold);
+}
+
+.navButton:hover {
+  background: rgba(59, 130, 246, 0.1);
+  border-color: var(--color-accent-primary);
+  transform: scale(1.05);
+}
+
+/* Выбор месяца и года */
+.monthPicker,
+.yearPicker {
+  position: fixed;
+  top: 15%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: var(--color-bg-elevated);
+  border: 3px solid var(--color-accent-primary);
+  border-radius: var(--radius-xl);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.8);
+  backdrop-filter: blur(20px);
+  padding: var(--spacing-6);
+  z-index: 100000;
+  animation: pickerSlideIn 0.3s ease-out;
+  pointer-events: auto;
+  min-width: 400px;
+  min-height: 300px;
+  max-width: 90vw;
+  max-height: 90vh;
+}
+
+@keyframes pickerSlideIn {
+  from {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.8);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+  }
+}
+
+.pickerGrid {
+  display: grid;
+  gap: var(--spacing-3);
+  padding: var(--spacing-2);
+}
+
+.monthPicker .pickerGrid {
+  grid-template-columns: repeat(3, 1fr);
+  min-height: 200px;
+  gap: var(--spacing-4);
+}
+
+.yearPicker .pickerGrid {
+  grid-template-columns: repeat(4, 1fr);
+  max-height: 400px;
+  overflow-y: auto;
+  min-height: 300px;
+  gap: var(--spacing-3);
+}
+
+.yearPicker .pickerGrid::-webkit-scrollbar {
+  width: 8px;
+}
+
+.yearPicker .pickerGrid::-webkit-scrollbar-track {
+  background: var(--color-bg-secondary);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--color-border-secondary);
+}
+
+.yearPicker .pickerGrid::-webkit-scrollbar-thumb {
+  background: var(--color-accent-primary);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--color-accent-primary);
+}
+
+.yearPicker .pickerGrid::-webkit-scrollbar-thumb:hover {
+  background: var(--color-accent-secondary);
+  border-color: var(--color-accent-secondary);
+}
+
+.pickerItem {
+  background: var(--color-bg-secondary);
+  border: 2px solid var(--color-border-primary);
+  color: var(--color-text-primary);
+  padding: var(--spacing-4) var(--spacing-5);
+  border-radius: var(--radius-lg);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  font-size: var(--font-size-lg);
+  text-align: center;
+  font-weight: var(--font-weight-semibold);
+  min-height: 50px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+}
+
+.pickerItem:hover {
+  background: rgba(59, 130, 246, 0.3);
+  border-color: var(--color-accent-primary);
+  color: var(--color-accent-primary);
+  transform: scale(1.05);
+  box-shadow: 0 8px 25px rgba(59, 130, 246, 0.4);
+}
+
+.pickerItemActive {
+  background: var(--color-accent-primary);
+  color: white;
+  border-color: var(--color-accent-primary);
+  box-shadow: 0 0 20px rgba(59, 130, 246, 0.6);
+  transform: scale(1.1);
+  font-weight: var(--font-weight-bold);
+}
+
+.pickerItemActive:hover {
+  background: var(--color-accent-secondary);
+  color: white;
+}
+
+.weekDays {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: var(--spacing-1);
+  margin-bottom: var(--spacing-3);
+}
+
+.weekDay {
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+  text-align: center;
+  padding: var(--spacing-2);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.daysGrid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: var(--spacing-1);
+  margin-bottom: var(--spacing-4);
+}
+
+.day {
+  background: transparent;
+  border: none;
+  color: var(--color-text-primary);
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius-md);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+  position: relative;
+}
+
+.day:hover:not(.disabled) {
+  background: rgba(59, 130, 246, 0.1);
+  color: var(--color-accent-primary);
+  transform: scale(1.1);
+}
+
+.day.otherMonth {
+  color: var(--color-text-tertiary);
+  opacity: 0.5;
+}
+
+.day.disabled {
+  color: var(--color-text-disabled);
+  cursor: not-allowed;
+  opacity: 0.3;
+}
+
+.day.today {
+  background: rgba(59, 130, 246, 0.2);
+  color: var(--color-accent-primary);
+  font-weight: var(--font-weight-bold);
+}
+
+.day.selected {
+  background: var(--color-accent-primary);
+  color: white;
+  font-weight: var(--font-weight-bold);
+  box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.3);
+}
+
+.day.selected:hover {
+  background: var(--color-accent-secondary);
+  transform: scale(1.05);
+}
+
+.calendarFooter {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: var(--spacing-3);
+  border-top: 1px solid var(--color-border-secondary);
+}
+
+.footerButton {
+  background: transparent;
+  border: none;
+  color: var(--color-accent-primary);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  padding: var(--spacing-2) var(--spacing-3);
+  border-radius: var(--radius-md);
+}
+
+.footerButton:hover {
+  background: rgba(59, 130, 246, 0.1);
+  color: var(--color-accent-primary);
+  transform: translateY(-1px);
+}
+
+/* Адаптивность */
+@media (max-width: 480px) {
+  .calendar {
+    min-width: 280px;
+    padding: var(--spacing-4);
+    margin: var(--spacing-4);
+  }
+  
+  .day {
+    width: 32px;
+    height: 32px;
+    font-size: var(--font-size-xs);
+  }
+  
+  .monthButton {
+    font-size: var(--font-size-base);
+  }
+  
+  .monthPicker .pickerGrid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  
+  .yearPicker .pickerGrid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
